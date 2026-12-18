@@ -1,0 +1,13 @@
+// Power BI measures transcribed from the report. Add each measure separately.
+// Keep the inactivity slicer unfiltered to reproduce the portfolio figures.
+Total Revenue = SUM('Sheet1'[Revenue])
+
+Total Customers = DISTINCTCOUNT('Sheet1'[Customer_ID])
+
+avg customer value = DIVIDE([Total Revenue],[Total Customers])
+
+Churned % =
+DIVIDE(
+    CALCULATE(DISTINCTCOUNT('Sheet1'[Customer_ID]), 'Sheet1'[IsChurned] = TRUE()),
+    DISTINCTCOUNT('Sheet1'[Customer_ID])
+)
